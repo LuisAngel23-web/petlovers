@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Lovers · Encuentra a tu mejor amigo</title>
+  <meta name="description" content="Adopta, cuida y conecta con tu mascota ideal.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body data-page="inicio">
+
+  <main class="container">
+    <div class="home-grid">
+
+      <!-- Banner principal -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Encuentra a tu mejor amigo</h1>
+          <p>Adopta, cuida y conecta con tu mascota ideal. Miles de perros y gatos esperan un hogar lleno de amor.</p>
+          <div class="hero-actions">
+            <a href="#mascotas" class="btn btn-durazno btn-lg">Adoptar ahora</a>
+            <a href="cuidados.html" class="btn btn-outline-verde btn-lg">Conoce más...</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <div>
+            <div class="duo"><span>🐶</span><span>🐱</span></div>
+            <small>Foto de perrito y gatito</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario de adopción -->
+      <section class="card panel-form" id="formulario" aria-labelledby="form-title">
+        <h2 id="form-title">Formulario de adopción</h2>
+        <form id="form-adopcion" novalidate>
+          <div class="field">
+            <label for="f-nombre">Nombre completo</label>
+            <input class="input" id="f-nombre" name="nombre" placeholder="Tu nombre" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-correo">Correo electrónico</label>
+            <input class="input" id="f-correo" name="correo" type="email" placeholder="tu@email.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="f-mensaje">Mensaje</label>
+            <textarea class="input" id="f-mensaje" name="mensaje" rows="1" placeholder="Cuéntanos por qué quieres adoptar..."></textarea>
+          </div>
+          <button class="btn btn-indigo btn-lg btn-block" type="submit">Enviar solicitud</button>
+        </form>
+      </section>
+
+      <!-- Filtros -->
+      <aside class="card filtros" aria-labelledby="filtros-title">
+        <h2 id="filtros-title">Filtros</h2>
+        <fieldset>
+          <legend>Tipo:</legend>
+          <label class="check"><input type="checkbox" name="especie" value="perro"> Perro <span class="count"></span></label>
+          <label class="check"><input type="checkbox" name="especie" value="gato"> Gato <span class="count"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Tamaño:</legend>
+          <label class="check"><input type="checkbox" name="tamano" value="pequeno"> Pequeño <span class="count"></span></label>
+          <label class="check"><input type="checkbox" name="tamano" value="mediano"> Mediano <span class="count"></span></label>
+          <label class="check"><input type="checkbox" name="tamano" value="grande"> Grande <span class="count"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Edad:</legend>
+          <label class="check"><input type="checkbox" name="etapa" value="cachorro"> Cachorro <span class="count"></span></label>
+          <label class="check"><input type="checkbox" name="etapa" value="adulto"> Adulto <span class="count"></span></label>
+          <label class="check"><input type="checkbox" name="etapa" value="senior"> Senior <span class="count"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Mis favoritos:</legend>
+          <label class="check"><input type="checkbox" name="favoritos" value="1"> Solo favoritos <span class="count"></span></label>
+        </fieldset>
+        <button type="button" class="link-btn limpiar" id="limpiar">Limpiar filtros</button>
+      </aside>
+
+      <!-- Mascotas disponibles -->
+      <section class="mascotas" id="mascotas" aria-labelledby="mascotas-title">
+        <div class="mascotas-head">
+          <h2 id="mascotas-title">Mascotas disponibles</h2>
+          <p id="resumen" aria-live="polite"></p>
+        </div>
+        <div class="pet-grid" id="pet-grid"></div>
+        <div class="pet-actions">
+          <button class="btn btn-durazno btn-lg" id="act-adoptar">Adoptar ahora</button>
+          <button class="btn btn-outline-verde btn-lg" id="act-fav">Guardar favorito</button>
+          <button class="btn btn-outline-indigo btn-lg" id="act-share">Compartir</button>
+          <p class="hint" id="hint">Toca una tarjeta para elegir mascota 🐾</p>
+        </div>
+      </section>
+
+      <!-- Cuida a tu mascota -->
+      <aside class="card cuida" aria-labelledby="cuida-title">
+        <span class="badge badge-rosa">Nuevo</span>
+        <h2 id="cuida-title">Cuida a tu mascota</h2>
+        <a class="cuida-link cl-verde" href="carnet.html">
+          <span class="cuida-icon" data-icon="calendar"></span>
+          <span><b>Carnet de citas y vacunas</b><small>Sus vacunas y próximas citas</small></span>
+        </a>
+        <a class="cuida-link cl-durazno" href="dietas.html">
+          <span class="cuida-icon" data-icon="bowl"></span>
+          <span><b>Dietas</b><small>Según su especie y edad</small></span>
+        </a>
+        <a class="cuida-link cl-rosa" href="cuidados.html">
+          <span class="cuida-icon" data-icon="heart"></span>
+          <span><b>Tips de cuidados</b><small>Paseos, higiene y juego</small></span>
+        </a>
+        <div class="mini-stats">
+          <div><b id="st-disp">0</b><span>esperan hogar</span></div>
+          <div><b id="st-sol">0</b><span>solicitudes enviadas</span></div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

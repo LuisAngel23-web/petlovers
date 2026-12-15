@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Lovers · Historias de adopción</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body data-page="historias">
+
+  <main class="container">
+    <header class="historias-head">
+      <h1 class="titulo-xl">Historias con final feliz</h1>
+      <p>Cada adopción cambia dos vidas: la de la mascota y la de su nueva familia.</p>
+      <div class="contador">
+        <div><b data-count="128">0</b>adopciones</div>
+        <div><b data-count="94">0</b>perros</div>
+        <div><b data-count="34">0</b>gatos</div>
+      </div>
+    </header>
+
+    <div class="historias-grid" id="historias"></div>
+
+    <section class="historias-cta reveal">
+      <div>
+        <h2>¿La próxima historia es la tuya?</h2>
+        <p>Conoce a las mascotas que esperan un hogar.</p>
+      </div>
+      <a class="btn btn-indigo btn-lg" href="index.html#mascotas">Ver mascotas disponibles</a>
+    </section>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      $("#historias").innerHTML = PetDB.contenido.historias.map((h, i) => `
+        <article class="card historia reveal" style="transition-delay:${i * 80}ms">
+          <div class="pet-photo tint-${h.color}"><span class="emoji">${h.emoji}</span><span class="label">[Foto de ${esc(h.nombre)}]</span></div>
+          <div>
+            <h3>${esc(h.nombre)}</h3>
+            <p class="fam">${esc(h.familia)}</p>
+            <blockquote>“${esc(h.texto)}”</blockquote>
+            <p class="desde">En casa desde ${esc(h.desde)}</p>
+          </div>
+        </article>`).join("");
+
+      // Contadores animados
+      $$("[data-count]").forEach(el => {
+        const fin = +el.dataset.count, t0 = performance.now();
+        (function paso(t) {
+          const k = Math.min(1, (t - t0) / 1400);
+          el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(paso);
+        })(t0);
+      });
+    });
+  </script>
+</body>
+</html>

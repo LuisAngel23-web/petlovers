@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Lovers · Tips de cuidados</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body data-page="cuidados">
+
+  <main class="container">
+    <section class="cuidados-hero">
+      <div>
+        <h1>Tips de cuidados</h1>
+        <p>Pequeños hábitos diarios que hacen una gran diferencia en su salud y felicidad.</p>
+      </div>
+      <div class="tip-dia">
+        <h2>Tip del día</h2>
+        <p id="tip-texto" aria-live="polite"></p>
+        <button class="otro" id="otro-tip" aria-label="Ver otro tip" title="Otro tip" data-icon="refresh"></button>
+      </div>
+    </section>
+
+    <div class="tips-grid">
+      <article class="card tip-card reveal">
+        <div class="tip-icon ti-durazno" data-icon="walk"></div>
+        <h3>Paseos diarios</h3>
+        <p>Sácalo al menos una vez al día con correa y placa con tu teléfono. Evita las horas de más calor.</p>
+        <label class="hecho"><input type="checkbox" data-habito="paseo"> Hoy ya lo hice</label>
+      </article>
+      <article class="card tip-card reveal" style="transition-delay:.08s">
+        <div class="tip-icon ti-verde" data-icon="drop"></div>
+        <h3>Higiene</h3>
+        <p>Cepilla su pelo cada semana, báñalo cada 1 o 2 meses y revisa orejas y uñas.</p>
+        <label class="hecho"><input type="checkbox" data-habito="higiene"> Hoy ya lo hice</label>
+      </article>
+      <article class="card tip-card reveal" style="transition-delay:.16s">
+        <div class="tip-icon ti-rosa" data-icon="ball"></div>
+        <h3>Juego y cariño</h3>
+        <p>Juega con él cada día. Los gatos también necesitan rascadores y juguetes.</p>
+        <label class="hecho"><input type="checkbox" data-habito="juego"> Hoy ya lo hice</label>
+      </article>
+      <article class="card tip-card reveal" style="transition-delay:.24s">
+        <div class="tip-icon ti-indigo" data-icon="shield"></div>
+        <h3>Esterilización</h3>
+        <p>Evita camadas no deseadas y el abandono. Pregunta a tu veterinario la edad adecuada.</p>
+        <label class="hecho"><input type="checkbox" data-habito="ester"> Ya está esterilizado</label>
+      </article>
+    </div>
+
+    <div class="cuidados-bottom">
+      <section class="alerta-card reveal" aria-labelledby="alerta-title">
+        <h2 id="alerta-title">Señales de alerta: ve al veterinario si...</h2>
+        <ul>
+          <li>No come ni toma agua por más de un día.</li>
+          <li>Está muy decaído o le cuesta respirar.</li>
+          <li>Tiene vómito o diarrea varias veces.</li>
+          <li>Se rasca mucho o pierde pelo en partes.</li>
+        </ul>
+        <div class="sos">
+          <span style="font-size:1.8rem">🚑</span>
+          <p><b>¿Es urgente?</b> No esperes: llama a tu veterinario o a una clínica 24 h. Ten a la mano su carnet con vacunas y peso.</p>
+        </div>
+      </section>
+
+      <section class="carnet-cta reveal" aria-labelledby="cta-title">
+        <h2 id="cta-title">¿Ya tiene su carnet?</h2>
+        <p id="cta-texto">Anota sus vacunas y citas para no olvidar ningún cuidado.</p>
+        <a class="btn btn-blanco" href="carnet.html">Ir al carnet</a>
+        <div class="huellas" aria-hidden="true"><span data-icon="paw"></span><span data-icon="paw"></span><span data-icon="paw"></span></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cuidados.js"></script>
+</body>
+</html>

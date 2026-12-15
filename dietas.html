@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Lovers · Dietas según su etapa de vida</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body data-page="dietas">
+
+  <main class="container">
+    <div class="dietas-head">
+      <div>
+        <h1 class="titulo-xl">Dietas según su etapa de vida</h1>
+        <p>No come igual a los 6 meses que a los 10 años. Elige su especie y revisa lo que necesita.</p>
+      </div>
+      <div class="toggle" role="tablist" aria-label="Especie">
+        <button role="tab" data-especie="perro" class="on" aria-selected="true">Perros</button>
+        <button role="tab" data-especie="gato" aria-selected="false">Gatos</button>
+      </div>
+    </div>
+
+    <div class="etapas" id="etapas"></div>
+
+    <div class="dietas-bottom">
+      <section class="card prohibidos" aria-labelledby="prohib-title">
+        <h2 id="prohib-title">Alimentos prohibidos</h2>
+        <p>Pueden enfermarlo gravemente. Nunca se los des:</p>
+        <div class="alimentos" id="alimentos"></div>
+        <p class="importante"><b>Importante:</b> información general. Si tiene una enfermedad o sobrepeso, pide a tu veterinario una dieta especial.</p>
+      </section>
+
+      <section class="agua" aria-labelledby="agua-title">
+        <span data-icon="drop"></span>
+        <h2 id="agua-title">Agua fresca siempre</h2>
+        <p>Cambia el agua todos los días y lava su plato. En calor, ponle agua en más de un lugar.</p>
+        <div class="vaso">
+          <button class="vaso-btn" id="vaso" aria-label="Marcar que cambié el agua">+</button>
+          <div>
+            <div class="gotas" id="gotas" aria-hidden="true"></div>
+            <small id="gotas-txt"></small>
+          </div>
+        </div>
+        <div class="ola"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dietas.js"></script>
+</body>
+</html>

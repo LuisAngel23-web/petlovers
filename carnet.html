@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Lovers · Carnet de citas y vacunas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body data-page="carnet">
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="titulo-verde">Carnet de citas y vacunas</h1>
+      <div class="acciones">
+        <button class="btn btn-verde" id="btn-vacuna">+ Agregar vacuna</button>
+        <button class="btn btn-outline-verde" id="btn-cita">Agendar cita</button>
+        <a class="btn btn-outline-indigo" href="registro.html">Registrar mascota</a>
+      </div>
+    </div>
+
+    <div class="pet-selector" id="selector" aria-label="Elegir mascota"></div>
+
+    <section class="perfil" id="perfil" aria-live="polite"></section>
+
+    <div class="carnet-grid">
+      <section class="card card-pad vacunas-card" aria-labelledby="vac-title">
+        <h2 class="sec" id="vac-title">Vacunas y desparasitación</h2>
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead>
+              <tr><th>Vacuna / tratamiento</th><th>Fecha</th><th>Siguiente</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr>
+            </thead>
+            <tbody id="tabla-vacunas"></tbody>
+          </table>
+        </div>
+        <p class="nota-gris">Fechas de ejemplo. El calendario de vacunas lo indica tu veterinario.</p>
+      </section>
+
+      <div class="carnet-col">
+        <section class="card card-pad" aria-labelledby="citas-title">
+          <h2 class="sec" id="citas-title">Próximas citas</h2>
+          <div id="lista-citas"></div>
+        </section>
+        <div class="aviso">
+          <span data-icon="bell"></span>
+          <p><b>Recordatorio:</b> te avisamos 3 días antes de cada cita o vacuna.</p>
+        </div>
+        <button class="btn btn-indigo btn-descargar" id="btn-pdf">Descargar carnet (PDF)</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/carnet.js"></script>
+</body>
+</html>
